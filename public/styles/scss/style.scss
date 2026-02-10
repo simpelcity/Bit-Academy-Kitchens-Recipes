@@ -1,0 +1,124 @@
+$light: whitesmoke;
+$primary: #0d6efd;
+$info: #000462;
+
+.text-gray {
+	color: rgb(150, 150, 150);
+}
+
+img {
+	height: 100%;
+}
+
+thead > tr th:last-child {
+	width: 5%;
+}
+
+.nav-links li {
+  @media (max-width: 992px) {
+    background: #212529;
+  }
+}
+
+.easy {
+	background: #d1fae5;
+	color: #059669;
+	padding: 2px 12px;
+	border-radius: 12px;
+	font-size: 0.9em;
+	font-weight: bold;
+}
+
+.medium {
+	background: #fef9c3;
+	color: #b45309;
+	padding: 2px 12px;
+	border-radius: 12px;
+	font-size: 0.9em;
+	font-weight: bold;
+}
+
+.hard {
+	background: #fee2e2;
+	color: #dc2626;
+	padding: 2px 12px;
+	border-radius: 12px;
+	font-size: 0.9em;
+	font-weight: bold;
+}
+
+/* recipe & kitchen tables */
+
+.index-table-recipe > thead,
+.index-table-kitchen > thead {
+	color: rgb(129, 129, 129);
+}
+
+thead tr,
+tbody tr {
+	height: 60px;
+}
+
+.name {
+	color: #2563eb;
+}
+
+.error {
+	color: #bd2727;
+	background-color: #fecaca;
+	border-radius: 5px;
+	padding: 1% 4%;
+	font-weight: bold;
+}
+
+.show-table-recipe > tbody > tr > td:first-child,
+.show-table-recipe > tbody > tr > td:last-child {
+	font-weight: 500;
+}
+
+.show-table-kitchen > tbody > tr > td:first-child,
+.show-table-kitchen > tbody > tr > td:last-child {
+	font-weight: 600;
+}
+
+.show-table-recipe > thead > tr > th > h4,
+.show-table-kitchen > thead > tr > th > h4 {
+	white-space: nowrap;
+}
+
+.index-table-recipe > tbody > tr:first-child > td:first-child {
+  @media (max-width: 768px) {
+    width: 50%;
+  }
+}
+
+.show-table-recipe > tbody > tr:nth-child(odd) {
+	background-color: $light;
+}
+
+.show-table-recipe > thead > tr > th {
+	width: 1%;
+	white-space: nowrap;
+}
+
+/* login */
+
+.bi-lock-fill,
+.bi-pencil-square {
+	color: #6493fa;
+}
+
+.bi-eye-slash-fill,
+.bi-eye-fill {
+	cursor: pointer;
+}
+
+.bi-eye-fill {
+	color: $primary;
+}
+
+.form-control:focus {
+	box-shadow: none !important;
+}
+
+@import "../../../node_modules/bootstrap/scss/bootstrap.scss";

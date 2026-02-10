@@ -1,0 +1,37 @@
+{% extends '/layouts/app.twig' %} {% block content %}
+<div class="d-flex justify-content-end">
+	<a href="/recipe/create" class="btn btn-primary px-3 py-2">Create</a>
+</div>
+<table class="index-table-recipe bg-white mt-2 shadow rounded-3 w-100">
+	<thead class="bg-light">
+		<tr class="border-bottom text-uppercase">
+			<th class="ps-3 ps-md-4">name</th>
+			<th>type</th>
+			<th>level</th>
+			<th></th>
+		</tr>
+	</thead>
+	<tbody>
+		{% for recipe in recipes %}
+		<tr class="border-bottom">
+			<td class="name fw-bold ps-3 ps-md-4">
+				<a href="/recipe/show?id={{ recipe.id }}" class="text-decoration-none">{{ recipe.name }}</a>
+			</td>
+			<td>{{ recipe.type | capitalize }}</td>
+			<td class="fw-bold">
+				{% if recipe.level == 'easy' %}
+				<span class="easy">Easy</span>
+				{% elseif recipe.level == 'medium' %}
+				<span class="medium">Medium</span>
+				{% elseif recipe.level == 'hard' %}
+				<span class="hard">Hard</span>
+				{% else %}
+				{{ recipe.level }}
+				{% endif %}
+			</td>
+			<td class="pe-3 pe-md-4"><a href="/recipe/edit?id={{ recipe.id }}" class="text-decoration-none">Edit</a></td>
+		</tr>
+		{% endfor %}
+	</tbody>
+</table>
+{% endblock %}

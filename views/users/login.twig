@@ -1,0 +1,56 @@
+{% extends '/layouts/app.twig' %} {% block content %}
+<div class="mt-5">
+	<div class="logo-head d-flex flex-column align-items-center pt-0 pb-4">
+		<img src="/assets/images/logo_black.png" alt="Logo" class="mb-3" />
+		<h1 class="fw-bold">Log in to your account</h1>
+	</div>
+	<div class="login-form mx-auto col-9 col-md-8 col-lg-7">
+		<form action="/user/login" method="post">
+			<div class="form-content">
+				<div class="mb-4">
+					<div class="input-box border border-bottom-0 rounded-top bg-white">
+						<input
+							type="text"
+							class="form-control border-0 rounded-top py-2"
+							name="username"
+							placeholder="Username" />
+					</div>
+					<div class="input-box border rounded-bottom bg-white d-flex align-items-center">
+						<input
+							type="password"
+							class="form-control border-0 rounded-bottom py-2"
+							name="password"
+							placeholder="Password"
+							id="password" />
+						<i class="bi bi-eye-slash-fill fs-4 me-3" id="eyeicon"></i>
+					</div>
+				</div>
+				{% if error %}
+				<div class="alert alert-danger text-danger">{{ error }}</div>
+				{% endif %}
+				<div class="login bg-primary rounded d-flex align-items-center">
+					<i class="bi bi-lock-fill ms-2 z-1 position-absolute"></i>
+					<button type="submit" name="login" class="btn w-100 text-white">Log in</button>
+				</div>
+			</div>
+		</form>
+	</div>
+</div>
+{% endblock %} {% block script %}
+<script>
+	let eyeicon = document.getElementById("eyeicon");
+	let passwordInput = document.getElementById("password");
+
+	eyeicon.onclick = function () {
+		if (passwordInput.type === "password") {
+			passwordInput.type = "text";
+			eyeicon.classList.remove("bi-eye-slash-fill");
+			eyeicon.classList.add("bi-eye-fill");
+		} else {
+			passwordInput.type = "password";
+			eyeicon.classList.remove("bi-eye-fill");
+			eyeicon.classList.add("bi-eye-slash-fill");
+		}
+	};
+</script>
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends '/layouts/app.twig' %} {% block content %}
+<form class="bg-white shadow-sm rounded-3 mt-4" action="/recipe/create" method="post">
+	<div class="form-content p-4">
+		<div class="mb-3">
+			<label for="name">Name</label>
+			<input type="text" name="name" id="name" class="form-control" />
+		</div>
+		<div class="mb-3">
+			<label for="kitchen">Kitchen</label>
+			<select class="form-select" name="kitchen" id="kitchen">
+				{% for kitchen in kitchens %}
+				<option value="{{ kitchen.id }}">{{ kitchen.name }}</option>
+				{% endfor %}
+			</select>
+		</div>
+		<div class="mb-3">
+			<label for="type">Type</label>
+			<select class="form-select" name="type" id="type">
+				{% for type in types %}
+				<option value="{{ type }}">{{ type | capitalize }}</option>
+				{% endfor %}
+			</select>
+		</div>
+		<div class="mb-3">
+			<label for="level">Level</label>
+			<select class="form-select" name="level" id="level">
+				{% for level in levels %}
+				<option value="{{ level }}">{{ level | capitalize }}</option>
+				{% endfor %}
+			</select>
+		</div>
+		<p class="mb-0 text-danger fw-bold">{{ required }}</p>
+	</div>
+	<div class="bg-light px-4 py-3 rounded-bottom-3 d-flex flex-row justify-content-end align-items-center gap-4">
+		<a href="/recipe" class="text-decoration-none">Back</a>
+		<button type="submit" name="submit" class="btn btn-primary">Create</button>
+	</div>
+</form>
+{% endblock %}

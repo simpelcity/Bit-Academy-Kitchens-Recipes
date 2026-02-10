@@ -1,0 +1,41 @@
+{% extends '/layouts/app.twig' %} {% block content %}
+<div class="d-flex flex-row justify-content-end align-items-center gap-4">
+	<a href="/recipe" class="text-decoration-none">Back</a>
+	<a href="/recipe/edit?id={{ recipe.id }}" name="submit" class="btn btn-primary">Edit</a>
+</div>
+<table class="show-table-recipe bg-white mt-4 shadow-sm rounded-3">
+	<thead>
+		<tr class="border-bottom">
+			<th class="ps-4">
+				<h4>{{ recipe.name }}</h4>
+			</th>
+		</tr>
+	</thead>
+	<tbody>
+		<tr class="border-bottom">
+			<td class="fw-bold px-4 text-gray">Kitchen</td>
+			<td>
+				<a href="/kitchen/show?id={{ kitchen.id }}" class="text-decoration-none">{{ kitchen.name }}</a>
+			</td>
+		</tr>
+		<tr class="border-bottom">
+			<td class="fw-bold ps-4 text-gray">Type</td>
+			<td>{{ recipe.type | capitalize }}</td>
+		</tr>
+		<tr class="border-bottom">
+			<td class="fw-bold ps-4 text-gray">Level</td>
+			<td>
+				{% if recipe.level == 'easy' %}
+				<span class="easy">Easy</span>
+				{% elseif recipe.level == 'medium' %}
+				<span class="medium">Medium</span>
+				{% elseif recipe.level == 'hard' %}
+				<span class="hard">Hard</span>
+				{% else %}
+				{{ recipe.level }}
+				{% endif %}
+			</td>
+		</tr>
+	</tbody>
+</table>
+{% endblock %}

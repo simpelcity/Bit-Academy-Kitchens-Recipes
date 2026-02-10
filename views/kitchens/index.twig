@@ -1,0 +1,23 @@
+{% extends '/layouts/app.twig' %} {% block content %}
+<div class="d-flex justify-content-end">
+	<a href="/kitchen/create" class="btn btn-primary px-3 py-2">Create</a>
+</div>
+<table class="index-table-kitchen bg-white mt-2 shadow rounded-3 w-100">
+	<thead class="bg-light">
+		<tr class="border-bottom text-uppercase">
+			<th class="ps-3 ps-md-4">name</th>
+			<th></th>
+		</tr>
+	</thead>
+	<tbody>
+		{% for kitchen in kitchens %}
+		<tr class="border-bottom">
+			<td class="name fw-bold ps-3 ps-md-4">
+				<a href="/kitchen/show?id={{ kitchen.id }}" class="text-decoration-none">{{ kitchen.name }}</a>
+			</td>
+			<td class="pe-3 pe-md-4"><a href="/kitchen/edit?id={{ kitchen.id }}" class="text-decoration-none">Edit</a></td>
+		</tr>
+		{% endfor %}
+	</tbody>
+</table>
+{% endblock %}

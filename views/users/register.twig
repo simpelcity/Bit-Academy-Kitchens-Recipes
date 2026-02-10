@@ -1,0 +1,79 @@
+{% extends '/layouts/app.twig' %} {% block content %}
+<div class="mt-5">
+	<div class="logo-head d-flex flex-column align-items-center pt-0 pb-4">
+		<img src="/assets/images/logo_black.png" alt="Logo" class="mb-3" />
+		<h1 class="fw-bold">Create a new account</h1>
+	</div>
+	<div class="register-form mx-auto">
+		<form action="/user/register" method="post">
+			<div class="form-content">
+				<div class="mb-4">
+					<div class="input-box border border-bottom-0 rounded-top bg-white">
+						<input
+							type="text"
+							class="form-control border-0 rounded-top py-2"
+							name="username"
+							placeholder="Username" />
+					</div>
+					<div class="input-box border bg-white d-flex align-items-center">
+						<input
+							type="password"
+							class="form-control border-0 rounded-bottom py-2"
+							name="password"
+							placeholder="Password"
+							id="password" />
+						<i class="bi bi-eye-slash-fill fs-4 me-3" id="eyeicon"></i>
+					</div>
+					<div class="input-box border border-top-0 rounded-bottom bg-white d-flex align-items-center">
+						<input
+							type="password"
+							class="form-control border-0 rounded-bottom py-2"
+							name="confirm_password"
+							placeholder="Confirm password"
+							id="confirm_password" />
+						<i class="bi bi-eye-slash-fill fs-4 me-3" id="eyeicon1"></i>
+					</div>
+				</div>
+				{% if error %}
+				<div class="alert alert-danger text-danger">{{ error }}</div>
+				{% endif %}
+				<div class="register bg-primary rounded d-flex align-items-center">
+					<i class="bi bi-pencil-square ms-2 z-1 position-absolute"></i>
+					<button type="submit" name="register" class="btn w-100 text-white">Register</button>
+				</div>
+			</div>
+		</form>
+	</div>
+</div>
+{% endblock %} {% block script %}
+<script>
+	let eyeicon = document.getElementById("eyeicon");
+	let eyeicon1 = document.getElementById("eyeicon1");
+	let passwordInput = document.getElementById("password");
+	let confirmPasswordInput = document.getElementById("confirm_password");
+
+	eyeicon.onclick = function () {
+		if (passwordInput.type === "password") {
+			passwordInput.type = "text";
+			eyeicon.classList.remove("bi-eye-slash-fill");
+			eyeicon.classList.add("bi-eye-fill");
+		} else {
+			passwordInput.type = "password";
+			eyeicon.classList.remove("bi-eye-fill");
+			eyeicon.classList.add("bi-eye-slash-fill");
+		}
+	};
+
+	eyeicon1.onclick = function () {
+		if (confirmPasswordInput.type === "password") {
+			confirmPasswordInput.type = "text";
+			eyeicon1.classList.remove("bi-eye-slash-fill");
+			eyeicon1.classList.add("bi-eye-fill");
+		} else {
+			confirmPasswordInput.type = "password";
+			eyeicon1.classList.remove("bi-eye-fill");
+			eyeicon1.classList.add("bi-eye-slash-fill");
+		}
+	};
+</script>
+{% endblock %}
